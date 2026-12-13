@@ -4,7 +4,6 @@ require_once __DIR__ . '/../src/TicketRepository.php';
 
 $repo = new TicketRepository(Database::getConnection());
 
-// Создание новой заявки
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['title'])) {
     $repo->create(1, $_POST['title'], $_POST['description'], $_POST['priority']);
     header('Location: /');
@@ -53,11 +52,6 @@ $tickets = $repo->getAll($filterStatus);
                 <div class="ticket-card priority-<?= htmlspecialchars($ticket['priority']) ?>">
                     <div class="ticket-header">
                         <h3>#<?= $ticket['id'] ?> <?= htmlspecialchars($ticket['title']) ?></h3>
-                        <select class="status-select" data-id="<?= $ticket['id'] ?>">
-                            <option value="new" <?= $ticket['status'] === 'new' ? 'selected' : '' ?>>Nowe</option>
-                            <option value="in_progress" <?= $ticket['status'] === 'in_progress' ? 'selected' : '' ?>>W trakcie</option>
-                            <option value="resolved" <?= $ticket['status'] === 'resolved' ? 'selected' : '' ?>>Rozwiązane</option>
-                        </select>
                         <div style="display: flex; gap: 0.5rem; align-items: center;">
                             <select class="status-select" data-id="<?= $ticket['id'] ?>">
                                 <option value="new" <?= $ticket['status'] === 'new' ? 'selected' : '' ?>>Nowe</option>
@@ -66,7 +60,6 @@ $tickets = $repo->getAll($filterStatus);
                             </select>
                             <button type="button" class="delete-btn" data-id="<?= $ticket['id'] ?>" style="background: #ef4444; padding: 0.5rem 0.8rem;">Usuń</button>
                         </div>
-                    </div>
                     </div>
                     <p><?= htmlspecialchars($ticket['description']) ?></p>
                     <small>Autor: <?= htmlspecialchars($ticket['author_name']) ?> | <?= $ticket['created_at'] ?></small>
