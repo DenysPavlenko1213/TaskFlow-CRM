@@ -43,4 +43,8 @@ class TicketRepository {
         $stmt = $this->pdo->prepare("UPDATE tickets SET status = :status WHERE id = :id");
         return $stmt->execute(['status' => $status, 'id' => $id]);
     }
+    public function delete(int $id): bool {
+        $stmt = $this->pdo->prepare("DELETE FROM tickets WHERE id = :id");
+        return $stmt->execute(['id' => $id]);
+    }
 }
